@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Цифровая платформа оценки абитуриентов</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f3f5f9;
+      color: #1f2933;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 16px 0 8px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px 16px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+      gap: 4px;
+    }
+
+    label span {
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 13px;
+      background: #f9fafb;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      margin: 0;
+    }
+
+    .inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .inline input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .btn-danger {
+      background: #f97373;
+      color: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f3f4f6;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f9fafb;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 11px;
+      margin-right: 6px;
+    }
+
+    .scroll-table {
+      max-height: 420px;
+      overflow: auto;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <h1>Цифровая платформа оценки абитуриентов</h1>
+  <div class="subtitle">
+    Введите данные абитуриента по учебным и проектным достижениям.
+    Система автоматически посчитает индексы и рейтинг.
+  </div>
+
+  <div class="layout">
+    <!-- Левая часть: форма ввода -->
+    <div>
+      <div class="card">
+        <h2>Профиль абитуриента</h2>
+        <div class="form-grid">
+          <label>
+            <span>ФИО</span>
+            <input id="name" type="text" placeholder="Иванов Иван" />
+          </label>
+          <label>
+            <span>Средний балл GPA</span>
+            <input id="gpa" type="number" min="2" max="5" step="0.01" placeholder="4.5" />
+            <span class="hint">от 2 до 5</span>
+          </label>
+          <label>
+            <span>Средний балл по профильным дисциплинам GPAprof</span>
+            <input id="gpaprof" type="number" min="2" max="5" step="0.01" placeholder="4.6" />
+            <span class="hint">от 2 до 5</span>
+          </label>
+          <label>
+            <span>Индекс академической устойчивости U</span>
+            <input id="uIndex" type="number" min="0" max="1" step="0.01" placeholder="0.82" />
+            <span class="hint">доля дисциплин с оценкой 4 и выше</span>
+          </label>
+          <label>
+            <span>Индекс практической направленности PAI</span>
+            <input id="pai" type="number" min="0" max="5" step="0.1" placeholder="3.5" />
+            <span class="hint">от 0 до 5 по проектам и стажировкам</span>
+          </label>
+          <label>
+            <span>Оценка ВКР по ведомости</span>
+            <select id="vkrGrade">
+              <option value="">Выберите</option>
+              <option value="Удовлетворительно">Удовлетворительно</option>
+              <option value="Хорошо">Хорошо</option>
+              <option value="Отлично">Отлично</option>
+            </select>
+          </label>
+          <div class="inline">
+            <input id="hasImplementation" type="checkbox" />
+            <label for="hasImplementation">
+              <span>Есть акт внедрения по ВКР</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Исследовательская активность RAI</h2>
+        <div class="form-grid">
+          <label>
+            <span>Баллы за публикации Bpub</span>
+            <input id="bpub" type="number" min="0" step="1" placeholder="0" />
+            <span class="hint">рецензируемые издания, региональные журналы и другое</span>
+          </label>
+          <label>
+            <span>Баллы за конференции и конкурсы Bconf</span>
+            <input id="bconf" type="number" min="0" step="1" placeholder="0" />
+          </label>
+          <label>
+            <span>Баллы за проекты и гранты Bproj</span>
+            <input id="bproj" type="number" min="0" step="1" placeholder="0" />
+          </label>
+          <label>
+            <span>Баллы за патенты и внедрения Bpat</span>
+            <input id="bpat" type="number" min="0" step="1" placeholder="0" />
+          </label>
+          <label>
+            <span>Баллы за награды и признания Baw</span>
+            <input id="baw" type="number" min="0" step="1" placeholder="0" />
+          </label>
+        </div>
+        <div class="hint">
+          RAI считается по формуле
+          0.4×Bpub + 0.25×Bconf + 0.2×Bproj + 0.1×Bpat + 0.05×Baw,
+          результат нормируется к шкале от 0 до 100.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Академические соревнования ACI и дополнительное образование SEI</h2>
+        <div class="pill">ACI = 0.5×R + 0.3×P + 0.2×E</div>
+        <div class="form-grid">
+          <label>
+            <span>Суммарные баллы результативности R</span>
+            <input id="rSum" type="number" min="0" step="1" placeholder="0" />
+            <span class="hint">места, призы, финалы</span>
+          </label>
+          <label>
+            <span>Суммарные баллы уровня соревнований P</span>
+            <input id="pSum" type="number" min="0" step="1" placeholder="0" />
+          </label>
+          <label>
+            <span>Баллы вовлеченности E</span>
+            <input id="eSum" type="number" min="0" step="1" placeholder="0" />
+            <span class="hint">частота участия, роль, заявки</span>
+          </label>
+        </div>
+
+        <div class="pill">SEI = 0.6×L + 0.25×Q + 0.15×R</div>
+        <div class="form-grid">
+          <label>
+            <span>Баллы L уровень программы допобразования</span>
+            <input id="lSei" type="number" min="0" step="1" placeholder="0" />
+          </label>
+          <label>
+            <span>Баллы Q качество освоения</span>
+            <input id="qSei" type="number" min="0" step="1" placeholder="0" />
+          </label>
+          <label>
+            <span>Баллы R релевантность профилю</span>
+            <input id="rSei" type="number" min="0" step="1" placeholder="0" />
+          </label>
+        </div>
+
+        <div class="buttons">
+          <button class="btn-primary" onclick="addApplicant()">Добавить абитуриента в рейтинг</button>
+          <button class="btn-secondary" onclick="clearForm()">Очистить форму</button>
+          <button class="btn-danger" onclick="clearAllApplicants()">Удалить всех абитуриентов</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Правая часть: таблица рейтинга -->
+    <div>
+      <div class="card">
+        <h2>Рейтинг абитуриентов</h2>
+        <div class="hint">
+          Список автоматически сортируется по итоговому рейтингу от большего к меньшему.
+        </div>
+        <div class="scroll-table">
+          <table id="ratingTable">
+            <thead>
+              <tr>
+                <th>Место</th>
+                <th>ФИО</th>
+                <th>GPA</th>
+                <th>GPAprof</th>
+                <th>U</th>
+                <th>VQI</th>
+                <th>RAI</th>
+                <th>ACI</th>
+                <th>SEI</th>
+                <th>PAI</th>
+                <th>Итоговый рейтинг</th>
+              </tr>
+            </thead>
+            <tbody>
+            <!-- Строки будут добавляться скриптом -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const applicants = [];
+
+  function toNumber(value) {
+    const num = parseFloat(String(value).replace(",", "."));
+    return isNaN(num) ? 0 : num;
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function calculateVQI(grade, hasAct) {
+    if (grade === "Удовлетворительно" && !hasAct) return 1;
+    if (grade === "Удовлетворительно" && hasAct) return 2;
+    if (grade === "Хорошо" && !hasAct) return 3;
+    if (grade === "Хорошо" && hasAct) return 4;
+    if (grade === "Отлично" && !hasAct) return 4;
+    if (grade === "Отлично" && hasAct) return 5;
+    return 0;
+  }
+
+  function calculateDerived() {
+    const name = document.getElementById("name").value.trim();
+    const gpa = toNumber(document.getElementById("gpa").value);
+    const gpaprof = toNumber(document.getElementById("gpaprof").value);
+    const uIndex = toNumber(document.getElementById("uIndex").value);
+    const pai = toNumber(document.getElementById("pai").value);
+
+    const vkrGrade = document.getElementById("vkrGrade").value;
+    const hasImplementation = document.getElementById("hasImplementation").checked;
+    const vqi = calculateVQI(vkrGrade, hasImplementation);
+
+    const bpub = toNumber(document.getElementById("bpub").value);
+    const bconf = toNumber(document.getElementById("bconf").value);
+    const bproj = toNumber(document.getElementById("bproj").value);
+    const bpat = toNumber(document.getElementById("bpat").value);
+    const baw = toNumber(document.getElementById("baw").value);
+
+    const rSum = toNumber(document.getElementById("rSum").value);
+    const pSum = toNumber(document.getElementById("pSum").value);
+    const eSum = toNumber(document.getElementById("eSum").value);
+
+    const lSei = toNumber(document.getElementById("lSei").value);
+    const qSei = toNumber(document.getElementById("qSei").value);
+    const rSei = toNumber(document.getElementById("rSei").value);
+
+    // RAI
+    const raiRaw =
+      0.4 * clamp(bpub, 0, 100) +
+      0.25 * clamp(bconf, 0, 100) +
+      0.2 * clamp(bproj, 0, 100) +
+      0.1 * clamp(bpat, 0, 100) +
+      0.05 * clamp(baw, 0, 100);
+    const rai = clamp(raiRaw, 0, 100);
+
+    // ACI
+    const aciRaw =
+      0.5 * clamp(rSum, 0, 100) +
+      0.3 * clamp(pSum, 0, 100) +
+      0.2 * clamp(eSum, 0, 100);
+    const aci = clamp(aciRaw, 0, 100);
+
+    // SEI
+    const seiRaw =
+      0.6 * clamp(lSei, 0, 100) +
+      0.25 * clamp(qSei, 0, 100) +
+      0.15 * clamp(rSei, 0, 100);
+    const sei = clamp(seiRaw, 0, 100);
+
+    // Нормировка базовых показателей к шкале процентов
+    const gpaPercent = clamp(gpa, 0, 5) * 20;
+    const gpaprofPercent = clamp(gpaprof, 0, 5) * 20;
+    const uPercent = clamp(uIndex, 0, 1) * 100;
+    const vqiPercent = (clamp(vqi, 0, 5) / 5) * 100;
+    const paiPercent = (clamp(pai, 0, 5) / 5) * 100;
+
+    // Итоговый рейтинг с весами
+    const total =
+      0.25 * gpaPercent +
+      0.15 * gpaprofPercent +
+      0.1 * uPercent +
+      0.1 * paiPercent +
+      0.15 * vqiPercent +
+      0.15 * rai +
+      0.05 * aci +
+      0.05 * sei;
+
+    const totalClamped = clamp(total, 0, 100);
+
+    return {
+      name,
+      gpa,
+      gpaprof,
+      uIndex,
+      vqi,
+      rai,
+      aci,
+      sei,
+      pai,
+      totalScore: totalClamped
+    };
+  }
+
+  function addApplicant() {
+    const data = calculateDerived();
+
+    if (!data.name) {
+      alert("Введите ФИО абитуриента");
+      return;
+    }
+
+    applicants.push(data);
+    renderTable();
+    clearForm();
+  }
+
+  function clearForm() {
+    [
+      "name",
+      "gpa",
+      "gpaprof",
+      "uIndex",
+      "pai",
+      "bpub",
+      "bconf",
+      "bproj",
+      "bpat",
+      "baw",
+      "rSum",
+      "pSum",
+      "eSum",
+      "lSei",
+      "qSei",
+      "rSei"
+    ].forEach(id => {
+      document.getElementById(id).value = "";
+    });
+
+    document.getElementById("vkrGrade").value = "";
+    document.getElementById("hasImplementation").checked = false;
+  }
+
+  function clearAllApplicants() {
+    if (!confirm("Удалить всех абитуриентов из рейтинга")) return;
+    applicants.length = 0;
+    renderTable();
+  }
+
+  function renderTable() {
+    const tbody = document.querySelector("#ratingTable tbody");
+    tbody.innerHTML = "";
+
+    const sorted = [...applicants].sort(
+      (a, b) => b.totalScore - a.totalScore
+    );
+
+    sorted.forEach((a, index) => {
+      const tr = document.createElement("tr");
+
+      const placeTd = document.createElement("td");
+      placeTd.textContent = index + 1;
+
+      const nameTd = document.createElement("td");
+      nameTd.textContent = a.name;
+
+      const gpaTd = document.createElement("td");
+      gpaTd.textContent = a.gpa.toFixed(2);
+
+      const gpaprofTd = document.createElement("td");
+      gpaprofTd.textContent = a.gpaprof.toFixed(2);
+
+      const uTd = document.createElement("td");
+      uTd.textContent = a.uIndex.toFixed(2);
+
+      const vqiTd = document.createElement("td");
+      vqiTd.textContent = a.vqi.toFixed(0);
+
+      const raiTd = document.createElement("td");
+      raiTd.innerHTML = `<span class="badge">${a.rai.toFixed(1)}</span>`;
+
+      const aciTd = document.createElement("td");
+      aciTd.textContent = a.aci.toFixed(1);
+
+      const seiTd = document.createElement("td");
+      seiTd.textContent = a.sei.toFixed(1);
+
+      const paiTd = document.createElement("td");
+      paiTd.textContent = a.pai.toFixed(2);
+
+      const totalTd = document.createElement("td");
+      totalTd.innerHTML = `<strong>${a.totalScore.toFixed(2)}</strong>`;
+
+      tr.appendChild(placeTd);
+      tr.appendChild(nameTd);
+      tr.appendChild(gpaTd);
+      tr.appendChild(gpaprofTd);
+      tr.appendChild(uTd);
+      tr.appendChild(vqiTd);
+      tr.appendChild(raiTd);
+      tr.appendChild(aciTd);
+      tr.appendChild(seiTd);
+      tr.appendChild(paiTd);
+      tr.appendChild(totalTd);
+
+      tbody.appendChild(tr);
+    });
+  }
+</script>
+</body>
+</html>
